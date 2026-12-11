@@ -1,0 +1,33 @@
+<style>
+.v6{direction:rtl;border:2px solid #d07a1f;border-radius:12px;padding:14px 16px;background:#fff8ef;margin:16px 0;font-size:14.5px}
+.v6 h4{margin:0 0 8px;color:#a85a0c}
+.v6 .g{display:grid;grid-template-columns:230px 90px 1fr;gap:6px 10px;align-items:center}
+.v6 input[type=number]{width:70px;text-align:center}
+.v6 .calc{background:#fff;border:1px dashed #d07a1f;border-radius:10px;padding:8px 12px;line-height:2.1;margin-top:10px}
+.v6 .ax{position:relative;height:56px;margin:14px 10px 4px;border-top:3px solid #d07a1f;direction:ltr}
+.v6 .pt{position:absolute;top:-11px;transform:translateX(-50%);text-align:center;font-size:12.5px}
+.v6 .pt b{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 3px}
+</style>
+<div class="v6">
+<h4>🎸 ماشین‌حساب مطلوبیت فون نویمان و مورگنسترن (آقای سیمپسون)</h4>
+<div class="g">
+<span>مطلوبیت بهترین گروه، u(A):</span><input type="number" id="v6a" value="100"><span>دلخواه (استاد: ۱۰۰ یا ۲۰)</span>
+<span>مطلوبیت بدترین گروه، u(C):</span><input type="number" id="v6c" value="0"><span>دلخواه (حتی منفی)</span>
+<span>احتمال A در بلیت قرعه‌ای (p):</span><input type="number" id="v6p" value="0.7" step="0.01" min="0" max="1"><span>بلیتی که سیمپسون با «B قطعی» برابر می‌داند</span>
+<span>چند برابرِ B دوستش دارد (k):</span><input type="number" id="v6k" value="1" step="0.5" min="0.5"><span>۱ یعنی بی‌تفاوت (سؤال استاد در ۶۷:۰۷: k = ۲)</span>
+<span>احتمال D در بلیت دوم (q):</span><input type="number" id="v6q" value="0.78" step="0.01" min="0.01" max="1"><span>گروه D با احتمال q، و C با ۱ − q، برابر با B قطعی</span>
+</div>
+<div class="calc" id="v6o"></div>
+<div class="ax" id="v6x"></div>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+function fa(x){x=Math.round(x*10)/10;return String(x).replace('-','−').replace('.','٫').replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+function up(){var A=+$('v6a').value,C=+$('v6c').value,p=+$('v6p').value,k=+$('v6k').value||1,q=+$('v6q').value||1;
+var L=p*A+(1-p)*C,B=L/k,D=(B-(1-q)*C)/q;
+$('v6o').innerHTML='معادله‌ی ۱: '+fa(p)+' × u(A) + '+fa(1-p)+' × u(C) = '+(k==1?'':fa(k)+' × ')+'u(B)<br>⟸ '+fa(p)+' × '+fa(A)+' + '+fa(1-p)+' × '+fa(C)+' = '+fa(L)+(k==1?'':' ⟸ u(B) = '+fa(L)+' ÷ '+fa(k))+' ⟸ <b>u(B) = '+fa(B)+'</b><br>معادله‌ی ۲: ۱ × u(B) = '+fa(q)+' × u(D) + '+fa(1-q)+' × u(C) ⟸ u(D) = ('+fa(B)+' − '+fa(1-q)+' × '+fa(C)+') ÷ '+fa(q)+' ⟸ <b>u(D) ≈ '+fa(D)+'</b>'+
+'<br><span style="color:#666">جای B بین C و A همیشه همان است: '+fa(100*(B-C)/(A-C||1))+'٪ از راه C تا A (مقیاس فاصله‌ای).</span>';
+var lo=Math.min(A,B,C,D),hi=Math.max(A,B,C,D),r=hi-lo||1,h='';
+[['C',C,'#c0392b'],['B',B,'#d07a1f'],['D',D,'#7a3fd0'],['A',A,'#2e9e55']].forEach(function(t){h+='<div class="pt" style="left:'+(4+92*(t[1]-lo)/r)+'%"><b style="background:'+t[2]+'"></b>'+t[0]+'<br>'+fa(t[1])+'</div>'});$('v6x').innerHTML=h;}
+['v6a','v6c','v6p','v6k','v6q'].forEach(function(i){$(i).oninput=up});up();})();
+</script>

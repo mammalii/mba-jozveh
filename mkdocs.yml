@@ -1,0 +1,59 @@
+site_name: جزوه‌های MBA
+site_url: https://mammalii.github.io/mba-jozveh/
+site_description: جزوه‌ی جلسه‌به‌جلسه‌ی درس‌های MBA ترم ۱
+docs_dir: docs
+use_directory_urls: false
+theme:
+  name: material
+  custom_dir: overrides
+  language: fa
+  direction: rtl
+  font: false
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle: {icon: material/weather-night, name: حالت شب}
+    - scheme: slate
+      primary: indigo
+      accent: deep purple
+      toggle: {icon: material/weather-sunny, name: حالت روز}
+  features:
+    - navigation.footer
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.tracking
+    - toc.follow
+    - search.highlight
+    - content.tooltips
+  icon:
+    logo: material/book-open-page-variant
+nav:
+  - خانه: index.md
+  - تصمیم‌گیری برای مدیران:
+      - decision/index.md
+      - "جلسه ۱: مقدمه، ماتریس تصمیم، ریسک و جهل": decision/s01.md
+      - "جلسه ۲: ارزش مورد انتظار، شکار گوزن، CKR": decision/s02.md
+      - "جلسه ۳: معمای زندانی": decision/s03.md
+      - "جلسه ۴: انواع بازی‌ها و IESDS": decision/s04.md
+      - "جلسه ۵: تعادل نش": decision/s05.md
+      - "جلسه ۶: مطلوبیت و مقیاس vNM": decision/s06.md
+      - "جلسه ۷: اصول vNM، آله، چیرگی": decision/s07.md
+      - واژه‌نامه‌ی مفاهیم: decision/concepts.md
+      - مرور برای امتحان: decision/review.md
+      - اطلاعات درس: decision/info.md
+plugins:
+  - search:
+      separator: '[\s\-،.؛:()«»]+'
+  - offline
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - sane_lists
+  - toc:
+      permalink: false
+      toc_depth: 3
+extra_css: [assets/extra.css]
+extra_javascript: [assets/video.js]

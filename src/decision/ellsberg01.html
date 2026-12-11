@@ -1,0 +1,54 @@
+<style>
+.el1{direction:rtl;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;background:#fdf3f2;margin:16px 0}
+.el1 h4{margin:0 0 6px;color:#a93226}
+.el1 .urns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.el1 .urn{width:210px;border:3px solid #555;border-top:none;border-radius:0 0 26px 26px;padding:10px;background:#fff;text-align:center;cursor:pointer;transition:.15s}
+.el1 .urn:hover{background:#fff6e0}
+.el1 .urn.sel{border-color:#2f6fdf;background:#eaf1ff}
+.el1 .balls{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:6px 0;min-height:60px}
+.el1 .b{width:11px;height:11px;border-radius:50%}
+.el1 .q{background:#fff;border:1px dashed #c0392b;border-radius:10px;padding:8px 12px;margin:8px 0;line-height:2;font-size:14.5px}
+.el1 button{font-family:inherit;font-size:14px;padding:4px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}
+.el1 .r{display:grid;grid-template-columns:230px 1fr 60px;gap:8px;align-items:center;font-size:14px}
+</style>
+<div class="el1">
+<h4>🎲 بازی دو جعبه‌ی السبرگ (همان بازی سر کلاس، ۴۵:۵۳)</h4>
+<div style="font-size:13.5px;color:#555">جعبه‌ی ۱: ۵۰ گوی قرمز و ۵۰ گوی آبی. جعبه‌ی ۲: ۱۰۰ گوی قرمز و آبی، ولی <b>نمی‌دانیم چندتایش قرمز است</b>. روی جعبه‌ای که انتخاب می‌کنی کلیک کن.</div>
+<div class="q" id="el1q"></div>
+<div class="urns">
+<div class="urn" id="el1u1"><b>جعبه‌ی ۱ (ریسک)</b><div class="balls" id="el1b1"></div><span style="font-size:13px">۵۰ قرمز + ۵۰ آبی</span></div>
+<div class="urn" id="el1u2"><b>جعبه‌ی ۲ (عدم قطعیت)</b><div class="balls" id="el1b2"></div><span style="font-size:13px">۱۰۰ گوی، ترکیب نامعلوم</span></div>
+</div>
+<div class="q" id="el1o" style="display:none"></div>
+<div style="text-align:center"><button id="el1re">از اول</button></div>
+<hr style="margin:12px 0">
+<b>🔍 چرا تناقض است؟</b> حدس خودت درباره‌ی تعداد قرمزهای جعبه‌ی ۲ را تنظیم کن:
+<div class="r"><span>حدس من: قرمزهای جعبه‌ی ۲</span><input type="range" min="0" max="100" value="40" id="el1s"><b id="el1v"></b></div>
+<div class="q" id="el1x"></div>
+</div>
+<script>
+(function(){
+var st=0,c=[0,0];
+function $(i){return document.getElementById(i)}
+function draw(){
+ var h='';for(var i=0;i<100;i++)h+='<span class="b" style="background:'+(i%2?'#2e86c1':'#c0392b')+'"></span>';$('el1b1').innerHTML=h;
+ h='';for(i=0;i<100;i++)h+='<span class="b" style="background:#aaa"></span>';$('el1b2').innerHTML=h;}
+function q(){
+ $('el1u1').className='urn';$('el1u2').className='urn';
+ if(st==0)$('el1q').innerHTML='<b>دور اول:</b> اگر گویی که بیرون می‌آوری <span style="color:#c0392b"><b>قرمز</b></span> باشد، <b>یک میلیارد تومان</b> جایزه می‌گیری. کدام جعبه؟';
+ else if(st==1)$('el1q').innerHTML='<b>دور دوم:</b> حالا قانون عوض شد. اگر گوی <span style="color:#2e86c1"><b>آبی</b></span> باشد جایزه می‌گیری. (گوی‌ها عوض نشده‌اند.) کدام جعبه؟';
+ else $('el1q').innerHTML='<b>نتیجه‌ی دو انتخاب تو:</b> دور قرمز ← جعبه‌ی '+c[0]+' · دور آبی ← جعبه‌ی '+c[1];}
+function res(){
+ var o=$('el1o');o.style.display='block';
+ if(c[0]==1&&c[1]==1)o.innerHTML='😅 تو هم مثل بیشتر کلاس هر دو بار <b>جعبه‌ی ۱</b> را برداشتی. انتخاب اول یعنی پذیرفته‌ای <b>R₁ &gt; R₂</b> (قرمزهای جعبه‌ی ۲ کمتر از ۵۰ است). انتخاب دوم یعنی <b>B₁ &gt; B₂</b> (آبی‌های جعبه‌ی ۲ هم کمتر از ۵۰ است). ولی جعبه‌ی ۲ صد گوی دارد: R₂ + B₂ = ۱۰۰. هر دو با هم ممکن نیست! این همان <b>پارادوکس السبرگ</b> است: ما <b>احتمال معلوم را به احتمال نامعلوم ترجیح می‌دهیم</b> (گریز از ابهام).';
+ else if(c[0]==2&&c[1]==2)o.innerHTML='🤔 هر دو بار <b>جعبه‌ی ۲</b>. این هم همان تناقض است، برعکس: یعنی پذیرفته‌ای جعبه‌ی ۲ هم قرمز بیشتری دارد و هم آبی بیشتری. به زبان استاد، این‌ها کسانی‌اند که «با فضای احتمال نامعلوم حال می‌کنند».';
+ else o.innerHTML='✅ انتخاب‌هایت <b>سازگار</b> است (مثل دانشجوی الف سر کلاس). اگر فکر می‌کنی جعبه‌ی ۲ قرمز کمتری دارد، منطقی است برای آبی سراغ همان جعبه‌ی ۲ بروی، و برعکس.';}
+function pick(n){if(st>1)return;c[st]=n;$('el1u'+n).className='urn sel';st++;setTimeout(function(){q();if(st==2)res();},350);}
+$('el1u1').onclick=function(){pick(1)};$('el1u2').onclick=function(){pick(2)};
+$('el1re').onclick=function(){st=0;c=[0,0];$('el1o').style.display='none';q();};
+function sl(){var r=+$('el1s').value,b=100-r;$('el1v').textContent=r;
+ var best1=r<50?'جعبه‌ی ۱':(r>50?'جعبه‌ی ۲':'فرقی نمی‌کند'),best2=b<50?'جعبه‌ی ۱':(b>50?'جعبه‌ی ۲':'فرقی نمی‌کند');
+ $('el1x').innerHTML='اگر جعبه‌ی ۲ <b>'+r+' قرمز</b> داشته باشد، پس <b>'+b+' آبی</b> دارد.<br>• شرط روی قرمز: احتمال برد در جعبه‌ی ۱ = ۵۰٪، در جعبه‌ی ۲ = '+r+'٪ ← بهتر: <b>'+best1+'</b><br>• شرط روی آبی: احتمال برد در جعبه‌ی ۱ = ۵۰٪، در جعبه‌ی ۲ = '+b+'٪ ← بهتر: <b>'+best2+'</b><br>'+(r==50?'در این حالت هر دو جعبه یکسان‌اند.':'می‌بینی؟ <b>با هیچ حدسی</b> «جعبه‌ی ۱ در هر دو دور» بهتر نیست؛ جعبه‌ی ۱ حداکثر در یکی از دو دور بهتر است.');}
+$('el1s').oninput=sl;draw();q();sl();
+})();
+</script>

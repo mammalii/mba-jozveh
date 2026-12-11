@@ -1,0 +1,23 @@
+<style>
+.st5{direction:rtl;border:2px solid #2e9e55;border-radius:12px;padding:14px 16px;background:#f2fbf5;margin:16px 0;font-size:14.5px}
+.st5 h4{margin:0 0 8px;color:#1f7a40}
+.st5 .calc{background:#fff;border:1px dashed #2e9e55;border-radius:10px;padding:8px 12px;line-height:2.1;margin-top:8px}
+.st5 .bar{height:22px;background:#eee;border-radius:6px;position:relative;margin:6px 0;direction:ltr}
+.st5 .bar div{height:100%;border-radius:6px;background:#2e9e55}
+</style>
+<div class="st5">
+<h4>🦌 وزن گوزن چقدر باشد تا ریسکش بیرزد؟</h4>
+<div>وزن گوزن: <b id="s5w"></b> کیلو (هر نفر نصفش را می‌برد) · خرگوش: ۵ کیلو</div>
+<input type="range" id="s5r" min="10" max="1000" step="10" value="50" style="width:100%">
+<div class="calc" id="s5o"></div>
+</div>
+<script>
+(function(){function fa(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+var r=document.getElementById('s5r');function up(){var W=+r.value,h=W/2,t=5/h;
+document.getElementById('s5w').textContent=fa(W);
+var pct=Math.round(t*1000)/10;
+document.getElementById('s5o').innerHTML='سهم هر نفر از گوزن: <b>'+fa(h)+'</b> کیلو<br>مطلوبیت مورد انتظار شکار گوزن = '+fa(h)+' × p + ۰ × (۱ − p) = '+fa(h)+'p<br>مطلوبیت مورد انتظار شکار خرگوش = ۵q + ۵(۱ − q) = <b>۵</b> (همیشه!)<br>شرط رفتن سراغ گوزن: '+fa(h)+'p &gt; ۵ ⟸ <b>p &gt; '+(t>=1?'۱':fa(pct)+'٪')+'</b>'+
+'<div class="bar"><div style="width:'+Math.min(100,t*100)+'%"></div></div>'+
+(t>=1?'⚠️ حتی با اطمینان ۱۰۰٪ هم فقط <b>مساوی</b> خرگوش می‌شود؛ رفتن سراغ گوزن هیچ سودی ندارد.':'یعنی اگر فقط '+fa(pct)+'٪ احتمال بدهی که دوستت هم سراغ گوزن می‌آید، باید بروی شکار گوزن.');}
+r.oninput=up;up();})();
+</script>

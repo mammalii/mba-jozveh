@@ -1,0 +1,48 @@
+<style>
+.ie4{direction:rtl;border:2px solid #7c5cd6;border-radius:12px;padding:14px 16px;background:#f7f4ff;margin:16px 0}
+.ie4 h4{margin:0 0 6px;color:#5b3fb0}
+.ie4 button{font-family:inherit;font-size:14px;padding:4px 12px;border-radius:8px;border:1px solid #7c5cd6;background:#fff;cursor:pointer;margin:2px}
+.ie4 button.on{background:#7c5cd6;color:#fff}
+.ie4 table{width:auto;margin:10px auto;font-size:14.5px}
+.ie4 td,.ie4 th{text-align:center;min-width:90px}
+.ie4 input{width:42px;font-family:inherit;text-align:center;direction:ltr}
+.ie4 .x{opacity:.25;text-decoration:line-through}
+.ie4 .sol{background:#d9f7e3 !important;outline:3px solid #2da44e}
+.ie4 .log{background:#fff;border:1px dashed #7c5cd6;border-radius:10px;padding:8px 12px;line-height:2;font-size:14.5px}
+</style>
+<div class="ie4">
+<h4>✂️ حذف پی‌درپی گزینه‌های مغلوب (CKR + غلبه) قدم به قدم</h4>
+<div><button id="ie4p0" class="on">جدول ۱۱-۹ کتاب</button><button id="ie4p1">نسخه‌ی «لج‌بازی» استاد (۷۵:۰۸)</button></div>
+<div style="font-size:13.5px;color:#555;margin-top:4px">عدد چپ مال Row، عدد راست مال Col. عددها را می‌توانی عوض کنی. هر بار «قدم بعدی» را بزن.</div>
+<table id="ie4t"></table>
+<div style="text-align:center"><button id="ie4n">قدم بعدی ⟵</button><button id="ie4r">از اول</button></div>
+<div class="log" id="ie4l"></div>
+</div>
+<script>
+(function(){
+var PR=[[[[1,3],[2,2],[1,0]],[[3,2],[3,3],[2,7]],[[1,1],[8,2],[1,4]]],[[[1,3],[2,2],[100,-100]],[[3,2],[3,3],[2,7]],[[1,1],[8,2],[1,4]]]];
+var cur=0,v,R,C,log,turn,done;
+function $(i){return document.getElementById(i)}
+function build(){var h='<tr><th></th><th>C1</th><th>C2</th><th>C3</th></tr>';
+for(var i=0;i<3;i++){h+='<tr><th id="ie4r'+i+'">R'+(i+1)+'</th>';for(var j=0;j<3;j++)h+='<td id="ie4c'+i+j+'"><input id="ie4x'+i+j+'0" value="'+PR[cur][i][j][0]+'"> ، <input id="ie4x'+i+j+'1" value="'+PR[cur][i][j][1]+'"></td>';h+='</tr>';}
+$('ie4t').innerHTML=h;for(i=0;i<3;i++)for(j=0;j<3;j++)for(var k=0;k<2;k++)$('ie4x'+i+j+k).oninput=reset;
+$('ie4p0').className=cur==0?'on':'';$('ie4p1').className=cur==1?'on':'';reset();}
+function read(){v=[];for(var i=0;i<3;i++){v[i]=[];for(var j=0;j<3;j++)v[i][j]=[parseFloat($('ie4x'+i+j+'0').value)||0,parseFloat($('ie4x'+i+j+'1').value)||0];}}
+function reset(){read();R=[1,1,1];C=[1,1,1];log=['شروع: همه‌ی سطرها و ستون‌ها زنده‌اند. اول از نگاه <b>Row</b> شروع می‌کنیم.'];turn=0;done=false;draw();}
+function alive(a){var r=[];a.forEach(function(x,i){if(x)r.push(i)});return r}
+function stepRow(){var rs=alive(R),cs=alive(C);for(var a=0;a<rs.length;a++)for(var b=0;b<rs.length;b++){if(a==b)continue;var i=rs[a],k=rs[b],ok=true,txt=[];
+ cs.forEach(function(j){if(!(v[k][j][0]>v[i][j][0]))ok=false;txt.push(v[k][j][0]+' &gt; '+v[i][j][0])});
+ if(ok){R[i]=0;return 'Row: در همه‌ی ستون‌های باقی‌مانده، <b>R'+(k+1)+'</b> بهتر از <b>R'+(i+1)+'</b> است ('+txt.join('، ')+') ⟸ R'+(i+1)+' حذف. طبق CKR، Col هم این را می‌داند.';}}return null;}
+function stepCol(){var rs=alive(R),cs=alive(C);for(var a=0;a<cs.length;a++)for(var b=0;b<cs.length;b++){if(a==b)continue;var j=cs[a],k=cs[b],ok=true,txt=[];
+ rs.forEach(function(i){if(!(v[i][k][1]>v[i][j][1]))ok=false;txt.push(v[i][k][1]+' &gt; '+v[i][j][1])});
+ if(ok){C[j]=0;return 'Col: در همه‌ی سطرهای باقی‌مانده، <b>C'+(k+1)+'</b> بهتر از <b>C'+(j+1)+'</b> است ('+txt.join('، ')+') ⟸ C'+(j+1)+' حذف. طبق CKR، Row هم این را می‌داند.';}}return null;}
+function next(){if(done)return;var s=turn==0?stepRow():stepCol();
+ if(!s){var s2=turn==0?stepCol():stepRow();if(!s2){done=true;var rs=alive(R),cs=alive(C);
+   log.push(rs.length==1&&cs.length==1?'🎯 <b>جواب: (R'+(rs[0]+1)+'، C'+(cs[0]+1)+') = '+v[rs[0]][cs[0]][0]+'، '+v[rs[0]][cs[0]][1]+'</b>':'⛔ دیگر هیچ گزینه‌ای اکیداً مغلوب نیست. این روش جواب یکتا نمی‌دهد؛ باید روش دیگری (مثلاً استراتژی مختلط) به کار برد.');}
+  else{log.push((turn==0?'Row گزینه‌ی مغلوبی ندارد. ':'Col گزینه‌ی مغلوبی ندارد. ')+'نوبت طرف مقابل: '+s2);turn=1-turn;}}
+ else log.push(s);turn=1-turn;draw();}
+function draw(){for(var i=0;i<3;i++){$('ie4r'+i).className=R[i]?'':'x';for(var j=0;j<3;j++){var c=$('ie4c'+i+j);c.className=(!R[i]||!C[j])?'x':'';}}
+ var rs=alive(R),cs=alive(C);if(done&&rs.length==1&&cs.length==1)$('ie4c'+rs[0]+cs[0]).className='sol';
+ $('ie4l').innerHTML=log.map(function(x,i){return (i?('<b>قدم '+i+':</b> '):'')+x}).join('<br>');}
+$('ie4n').onclick=next;$('ie4r').onclick=reset;$('ie4p0').onclick=function(){cur=0;build()};$('ie4p1').onclick=function(){cur=1;build()};build();})();
+</script>

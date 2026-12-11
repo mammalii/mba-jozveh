@@ -1,0 +1,36 @@
+<style>
+.al7{direction:rtl;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;background:#fff5f4;margin:16px 0;font-size:14.5px}
+.al7 h4{margin:0 0 8px;color:#962d22}
+.al7 table{border-collapse:collapse;margin:8px auto;direction:ltr;font-size:13.5px}
+.al7 td,.al7 th{border:1px solid #ccc;padding:5px 9px;text-align:center}
+.al7 button{padding:5px 12px;margin:2px;border:1px solid #c0392b;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit}
+.al7 button.on{background:#c0392b;color:#fff}
+.al7 .q{background:#fff;border-radius:10px;padding:8px 10px;margin:8px 0;border:1px solid #f0c8c3}
+.al7 .out{background:#fff;border:1px dashed #c0392b;border-radius:10px;padding:8px 12px;line-height:2}
+</style>
+<div class="al7">
+<h4>🎰 خودت را امتحان کن: پارادوکس آله (جدول‌های ۵-۱ تا ۵-۳)</h4>
+<div>صد بلیت شماره‌دار در کیسه است و یکی را بیرون می‌کشند. در هر جدول، یکی از دو قرعه را انتخاب کن (عددها دلار است).</div>
+<div class="q"><b>جدول ۵-۱</b> (۱۱ بلیت)
+<table><tr><th></th><th>بلیت ۱</th><th>بلیت ۲ تا ۱۱</th></tr><tr><th>A</th><td>1M</td><td>1M</td></tr><tr><th>B</th><td>0</td><td>5M</td></tr></table>
+<button data-t="0" data-v="A">A</button><button data-t="0" data-v="B">B</button></div>
+<div class="q"><b>جدول ۵-۲</b>
+<table><tr><th></th><th>بلیت ۱</th><th>بلیت ۲ تا ۱۱</th><th>بلیت ۱۲ تا ۱۰۰</th></tr><tr><th>ApC</th><td>1M</td><td>1M</td><td>1M</td></tr><tr><th>BpC</th><td>0</td><td>5M</td><td>1M</td></tr></table>
+<button data-t="1" data-v="A">ApC</button><button data-t="1" data-v="B">BpC</button></div>
+<div class="q"><b>جدول ۵-۳</b>
+<table><tr><th></th><th>بلیت ۱</th><th>بلیت ۲ تا ۱۱</th><th>بلیت ۱۲ تا ۱۰۰</th></tr><tr><th>ApC</th><td>1M</td><td>1M</td><td>0</td></tr><tr><th>BpC</th><td>0</td><td>5M</td><td>0</td></tr></table>
+<button data-t="2" data-v="A">ApC</button><button data-t="2" data-v="B">BpC</button></div>
+<div class="out" id="al7o">هر سه جدول را جواب بده.</div>
+</div>
+<script>
+(function(){var c=[null,null,null],box=document.currentScript.previousElementSibling;
+[].forEach.call(box.querySelectorAll('button'),function(b){b.onclick=function(){c[+b.dataset.t]=b.dataset.v;
+[].forEach.call(box.querySelectorAll('button[data-t="'+b.dataset.t+'"]'),function(x){x.className=x.dataset.v==b.dataset.v?'on':''});show()}});
+function show(){var o=document.getElementById('al7o');if(c.indexOf(null)>=0){o.innerHTML='هر سه جدول را جواب بده.';return}
+var ok=(c[0]==c[1])&&(c[1]==c[2]);
+var h='انتخاب‌های تو: '+c.map(function(x,i){return 'جدول '+['۱','۲','۳'][i]+': '+(i==0?x:x+'pC')}).join(' · ')+'<br>';
+if(ok)h+='✅ <b>سازگار با اصل استقلال</b> (و با بیشینه کردن مطلوبیت مورد انتظار). ستون «۱۲ تا ۱۰۰» در دو قرعه‌ی هر جدول یکسان است، پس نباید روی انتخاب اثر بگذارد؛ و تو هم نگذاشتی.';
+else if(c[0]=='A'&&c[1]=='A'&&c[2]=='B')h+='⚠️ <b>همان انتخاب بیشتر آدم‌ها!</b> در جدول ۱ و ۲ سراغ «یک میلیون قطعی» رفتی، ولی در جدول ۳ که <b>قطعیت</b> برداشته شد، BpC را برداشتی. این <b>اصل استقلال</b> را نقض می‌کند: تنها فرق جدول ۲ و ۳ ستون «۱۲ تا ۱۰۰» است که در دو سطر یکسان است (۱M در جدول ۲، صفر در جدول ۳). استاد: «اصل استقلال زیر سؤال رفته.»';
+else h+='⚠️ <b>ناسازگار با اصل استقلال.</b> جدول ۲ و ۳ فقط در ستون «۱۲ تا ۱۰۰» فرق دارند و آن ستون در دو قرعه‌ی هر جدول یکسان است؛ پس طبق اصل استقلال باید در هر سه جدول یک حرف (A یا B) را انتخاب کنی.';
+o.innerHTML=h}})();
+</script>

@@ -1,0 +1,27 @@
+<style>
+.pe4{direction:rtl;border:2px solid #2f6fdf;border-radius:12px;padding:14px 16px;background:#f3f7ff;margin:16px 0}
+.pe4 h4{margin:0 0 6px;color:#1d4e9e}
+.pe4 .r{display:grid;grid-template-columns:260px 1fr 60px;gap:8px;align-items:center;font-size:14px}
+.pe4 .calc{background:#fff;border:1px dashed #2f6fdf;border-radius:10px;padding:8px 12px;line-height:2.1;font-size:14.5px;margin-top:8px}
+.pe4 .calc code{font-size:13.5px}
+.pe4 .bar{height:22px;border-radius:6px;background:#eee;position:relative;margin:4px 0}
+.pe4 .bar div{height:100%;border-radius:6px}
+</style>
+<div class="pe4">
+<h4>🧠 معمای زندانی با احتمال ذهنی (جدول ۱۱-۶ کتاب)</h4>
+<div style="font-size:13.5px;color:#555">p = احتمال ذهنی تو که «طرف مقابل همان کاری را می‌کند که من می‌کنم». کتاب p = ۰٫۹۵ گرفته است.</div>
+<div class="r"><span>p (شبیه هم فکر می‌کنیم)</span><input type="range" min="0" max="100" value="95" id="pe4s"><b id="pe4v"></b></div>
+<div class="calc" id="pe4o"></div>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+function f(x){return (Math.round(x*1000)/1000).toString()}
+function u(){var p=$('pe4s').value/100;$('pe4v').textContent=f(p);
+var ec=-10*p+(-1)*(1-p),ed=-20*(1-p)+(-2)*p;
+var h='<b>اعتراف:</b> <code>(−10 × '+f(p)+') + (−1 × '+f(1-p)+') = '+f(ec)+'</code><br>';
+h+='<b>انکار:</b> <code>(−20 × '+f(1-p)+') + (−2 × '+f(p)+') = '+f(ed)+'</code><br>';
+h+=(ed>ec?'✅ با این p، <b>انکار</b> مطلوبیت مورد انتظار بیشتری دارد.':(ec>ed?'✅ با این p، <b>اعتراف</b> مطلوبیت مورد انتظار بیشتری دارد.':'دو گزینه برابرند.'));
+h+='<br><span style="color:#555">مرز تصمیم: p = ۱۹/۲۷ ≈ ۰٫۷۰۴. اگر مطمئن‌تر از حدود ۷۰٪ باشی که مثل هم فکر می‌کنید، اصل EU می‌گوید انکار کن؛ ولی اصل غلبه <b>همیشه</b> می‌گوید اعتراف کن.</span>';
+$('pe4o').innerHTML=h;}
+$('pe4s').oninput=u;u();})();
+</script>
