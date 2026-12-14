@@ -10,6 +10,9 @@
       f = f.toLowerCase();
       if (s === 1) return /dm\s*1-1\b/.test(f);
       return new RegExp('dm\\s*' + s + '(?![\\d-])').test(f);
+    } },
+    theory: { name: 'نظریه‌های سازمان و مدیریت', match: function (s, f) {
+      return new RegExp('_' + (s - 1) + '\\.[a-z0-9]+$', 'i').test(f) || new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(f);
     } }
   };
   var files = {};          // course|session -> File (در همین بازدید)
