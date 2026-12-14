@@ -43,6 +43,17 @@ nav:
       - واژه‌نامه‌ی مفاهیم: decision/concepts.md
       - مرور برای امتحان: decision/review.md
       - اطلاعات درس: decision/info.md
+  - نظریه‌های سازمان و مدیریت:
+      - theory/index.md
+      - "جلسه ۱: معرفی درس، علم یا هنر": theory/s01.md
+      - "جلسه ۲: سازمان، مدیریت، کارایی و اثربخشی": theory/s02.md
+      - "جلسه ۳: پنج واکنش، سیستم‌ها، بولدینگ": theory/s03.md
+      - "جلسه ۴: کوتولگی و Visibility of Power": theory/s04.md
+      - "جلسه ۵: چرا نظریه، مدیر مؤلف": theory/s05.md
+      - "جلسه ۶: پروژه‌ی کتاب هچ": theory/s06.md
+      - واژه‌نامه‌ی مفاهیم: theory/concepts.md
+      - مرور برای امتحان: theory/review.md
+      - اطلاعات درس: theory/info.md
 plugins:
   - search:
       separator: '[\s\-،.؛:()«»]+'

@@ -1,0 +1,32 @@
+<style>
+.rc3{direction:rtl;margin:16px 0;display:flex;gap:12px;flex-wrap:wrap}
+.rc3 svg{flex:0 0 340px;max-width:100%;background:#fff;border:1px solid #ccc;border-radius:10px}
+.rc3 .dot{cursor:pointer}
+.rc3 .dot:hover circle,.rc3 .dot.on circle{stroke:#000;stroke-width:3}
+.rc3 .info{flex:1 1 260px;border:2px solid #2c3e50;border-radius:10px;padding:12px 14px;background:#fff;line-height:1.9;min-height:150px}
+</style>
+<div class="rc3">
+<svg viewBox="0 0 340 300" id="rc3s" font-family="Vazirmatn,Tahoma" font-size="12">
+<line x1="40" y1="260" x2="330" y2="260" stroke="#333" stroke-width="2" marker-end="url(#ar3)"/>
+<line x1="40" y1="260" x2="40" y2="15" stroke="#333" stroke-width="2" marker-end="url(#ar3)"/>
+<defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#333"/></marker></defs>
+<text x="185" y="290" text-anchor="middle">عزم و اراده (همت) ←</text>
+<text x="14" y="140" text-anchor="middle" transform="rotate(-90 14 140)">قدرت خلق تصویر جدید ←</text>
+</svg>
+<div class="info" id="rc3i">یک نفر جلوی چشمت «تبرّج» می‌کند (مثلاً همسایه سانتافه می‌خرد) و یک <b>تصویر القایی</b> از وضع مطلوب به ذهنت می‌دهد. روی هر نقطه بزن تا واکنش را ببینی.</div>
+</div>
+<script>
+(function(){var D=[
+['انفعالی',80,225,'#7f8c8d','نه همت دارد نه قدرت خلق تصویر تازه. «۴۰ سالگی مثل سه‌شنبه است»؛ فکر می‌کند دیر شده و فقط حسرت می‌خورد.'],
+['هم‌نوا',280,215,'#e67e22','تلاش برای <b>تحقق همان تصویر القایی</b>. همت دارد ولی تصویر را خودش نساخته: «من هم باید پولدار شوم و سانتافه بخرم.»'],
+['فعال',260,140,'#2980b9','<b>بهینه‌سازی منافع در چارچوب تصویر القایی</b>. کمی تصویر را تغییر می‌دهد («به‌جای سانتافه، پورشه») ولی هنوز در زمین بازی دیگری است.'],
+['فوق‌فعال',280,55,'#27ae60','<b>ارائه‌ی تصویر جایگزین و تلاش برای هدایت</b>. «کی گفته باید سانتافه بخرم؟ من تحلیلگر معروف تلویزیون می‌شوم.» هم تصویر تازه می‌سازد هم همتش را دارد.'],
+['آشفته‌حال',80,60,'#8e44ad','<b>تلاش بی‌برنامه برای گذر از سلطه‌ی تصویر القایی</b>. تصویر تازه می‌سازد ولی عزم و اراده‌ی رسیدن به آن را ندارد؛ فقط حرفش را می‌زند.']];
+var s=document.getElementById('rc3s'),ns='http://www.w3.org/2000/svg',inf=document.getElementById('rc3i');
+D.forEach(function(d){var g=document.createElementNS(ns,'g');g.setAttribute('class','dot');g.setAttribute('tabindex','0');
+var c=document.createElementNS(ns,'circle');c.setAttribute('cx',d[1]);c.setAttribute('cy',d[2]);c.setAttribute('r',14);c.setAttribute('fill',d[3]);
+var t=document.createElementNS(ns,'text');t.setAttribute('x',d[1]);t.setAttribute('y',d[2]+30);t.setAttribute('text-anchor','middle');t.setAttribute('font-weight','bold');t.textContent=d[0];
+g.appendChild(c);g.appendChild(t);s.appendChild(g);
+function sh(){s.querySelectorAll('.dot').forEach(function(x){x.classList.remove('on')});g.classList.add('on');inf.innerHTML='<b style="color:'+d[3]+'">واکنش '+d[0]+'</b><br>'+d[4]+'<br><br>🗣️ استاد: بهتر از همه‌ی این‌ها این است که <b>اول به درون خودت نگاه کنی</b> (سیر انفس) و وضع مطلوب را متناسب با استعدادها و ظرفیت‌های خودت بسازی.';}
+g.addEventListener('click',sh);g.addEventListener('focus',sh);});})();
+</script>

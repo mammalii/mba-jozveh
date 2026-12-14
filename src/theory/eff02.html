@@ -1,0 +1,28 @@
+<style>
+.ef2{direction:rtl;margin:16px 0}
+.ef2 .g{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px}
+.ef2 .h{background:#eef3fb;border-radius:6px;padding:8px;text-align:center;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ef2 .c{border-radius:10px;padding:12px;cursor:pointer;color:#fff;min-height:70px;outline:none;transition:transform .15s}
+.ef2 .c:hover,.ef2 .c:focus,.ef2 .c.on{transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ef2 .c b{font-size:15px;display:block}
+.ef2 .info{margin-top:10px;border:2px solid #2c3e50;border-radius:10px;padding:12px 14px;background:#fff;line-height:1.9;min-height:60px}
+</style>
+<div class="ef2">
+<div class="g">
+ <div></div><div class="h">🎯 اثربخش (هدف درست)</div><div class="h">❌ اثربخش نیست (هدف غلط)</div>
+ <div class="h">⚡ کارا (کم‌هزینه)</div>
+ <div class="c" tabindex="0" data-k="a" style="background:#27ae60"><b>کارا و اثربخش</b>به سمت شیراز، با بنزین کم ✅</div>
+ <div class="c" tabindex="0" data-k="b" style="background:#e67e22"><b>کارا ولی نه اثربخش</b>با بنزین کم، ولی به سمت شمال! 🚗💨</div>
+ <div class="h">🐢 کارا نیست</div>
+ <div class="c" tabindex="0" data-k="c" style="background:#2980b9"><b>اثربخش ولی نه کارا</b>به شیراز می‌رسی، ولی پرهزینه</div>
+ <div class="c" tabindex="0" data-k="d" style="background:#7f8c8d"><b>نه کارا نه اثربخش</b>پرهزینه و در مسیر غلط</div>
+</div>
+<div class="info" id="ef2i">روی هر خانه بزن تا توضیحش بیاید.</div>
+</div>
+<script>
+(function(){var t={a:'<b>بهترین حالت.</b> هدف درست انتخاب شده (شیراز) و با کمترین منابع به آن می‌رسیم.',
+b:'<b>تله‌ی خطرناک: خطای نوع سوم.</b> استاد: «با سرعت خیلی خوب، با مصرف بنزین خیلی کم راه افتادی سمت شمال.» هرچه کاراتر باشی، <b>سریع‌تر از هدف دور می‌شوی</b>. مثل مدیری که تکنولوژی سرامیک ۵ را بهترین کرده، در حالی که مسئله در سرامیک ۳ بود.',
+c:'هدف درست است و بالاخره به آن می‌رسی، ولی منابع (پول، وقت، نیرو) هدر رفته. این را می‌شود بعداً با بهبود فرایند درست کرد.',
+d:'هم منابع هدر رفته و هم به هدف نمی‌رسی.'};
+var cs=document.querySelectorAll('.ef2 .c');cs.forEach(function(c){function s(){cs.forEach(function(x){x.classList.remove('on')});c.classList.add('on');document.getElementById('ef2i').innerHTML=t[c.dataset.k]}c.onclick=s;c.onfocus=s;});})();
+</script>

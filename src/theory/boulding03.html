@@ -1,0 +1,32 @@
+<style>
+.bd3{direction:rtl;margin:16px 0;display:flex;gap:12px;flex-wrap:wrap}
+.bd3 .lad{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.bd3 .st{border-radius:8px;padding:7px 10px;color:#fff;cursor:pointer;outline:none;font-size:14px;transition:transform .12s}
+.bd3 .st:hover,.bd3 .st:focus,.bd3 .st.on{transform:translateX(-6px);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.bd3 .st.org{border:3px solid #c0392b}
+.bd3 .info{flex:1 1 280px;border:2px solid #2c3e50;border-radius:10px;padding:12px 14px;background:#fff;line-height:1.9;min-height:160px}
+.bd3 .tag{display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:0 6px;font-size:12px}
+</style>
+<div class="bd3">
+<div class="lad" id="bd3l"></div>
+<div class="info" id="bd3i">روی هر سطح بزن. هرچه بالاتر می‌روی، سیستم <b>پیچیده‌تر</b> می‌شود و هر سطح ویژگی‌های سطح‌های پایین‌تر را هم دارد.</div>
+</div>
+<script>
+(function(){var L=[
+[9,'سیستم ناشناخته','فلسفه','مخلوقات ناشناخته','؟'],
+[8,'سیستم اجتماعی','جامعه‌شناسی، <b>مدیریت</b>، اقتصاد، حقوق','سازمان‌ها، نهادها','پویایی حاصل از تعامل نقش‌ها و کارکردها در گروه‌ها و سازمان‌های اجتماعی'],
+[7,'سیستم انسانی','پزشکی، روان‌شناسی','انسان‌ها','توان برنامه‌ریزی برای کسب آگاهی؛ وقوف بر توان دانش‌اندوزی'],
+[6,'سیستم حیوانی','جانورشناسی','انواع جانوران','خودآگاهی بیشتر، تحرک بیشتر و مستقل‌تر'],
+[5,'سیستم نباتی','گیاه‌شناسی','انواع گیاهان','تقسیم کار؛ مراتبی از خودآگاهی'],
+[4,'سیستم تک‌سلولی','زیست‌شناسی','تک‌سلولی‌ها','حیات؛ رشد'],
+[3,'سیستم خودتنظیم','مهندسی مکانیک، الکترونیک','ترموستات، موشک هدایت‌شونده','تعهد به اهداف از پیش تعیین‌شده (فیدبک دارد)'],
+[2,'سیستم متحرک ساده','فیزیک، شیمی','ساعت، پاندول، دوچرخه','حرکت از پیش برنامه‌ریزی‌شده'],
+[1,'سیستم ساده (چارچوب‌ها)','ریاضی','نقشه‌ها، چارچوب‌ها','وجود رابطه میان اجزا']];
+var col=['#7f8c8d','#c0392b','#8e44ad','#d35400','#27ae60','#16a085','#2980b9','#2c3e50','#34495e'];
+var box=document.getElementById('bd3l'),inf=document.getElementById('bd3i');
+L.forEach(function(r,i){var d=document.createElement('div');d.className='st'+(r[0]==8?' org':'');d.tabIndex=0;d.style.background=col[i];
+d.innerHTML='<b>'+'۰۱۲۳۴۵۶۷۸۹'[r[0]]+'.</b> '+r[1]+(r[0]==8?' <span class="tag">سازمان اینجاست</span>':'');
+function s(){box.querySelectorAll('.st').forEach(function(x){x.classList.remove('on')});d.classList.add('on');
+inf.innerHTML='<b>سطح '+'۰۱۲۳۴۵۶۷۸۹'[r[0]]+': '+r[1]+'</b><br>🔬 علم متناظر: '+r[2]+'<br>📌 مثال: '+r[3]+'<br>➕ وجه ممیز نسبت به سطوح پایین‌تر: '+r[4]+(r[0]==8?'<br><br>🗣️ استاد: «سازمان نوعی سیستم اجتماعی است.» پیچیدگی‌اش دو دلیل دارد: <b>۱) خودآگاهی و اختیار انسان</b>، <b>۲) روابط دوطرفه‌ی بین انسان‌ها</b>.':'')+(r[0]<=3?'<br><br>⚠️ مهندس‌ها معمولاً با همین سطح‌ها کار کرده‌اند؛ موضوعشان قابل آزمایش و پیش‌بینی است.':'');}
+d.onclick=s;d.onfocus=s;box.appendChild(d);});})();
+</script>

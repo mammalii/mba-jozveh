@@ -1,0 +1,31 @@
+<style>
+.hf5{direction:rtl;margin:16px 0;border:2px solid #2c3e50;border-radius:12px;padding:12px 14px;background:#fff}
+.hf5 .btns button{margin:3px;padding:5px 10px;border:1px solid #2c3e50;border-radius:8px;background:#eef3fb;cursor:pointer;font-family:inherit}
+.hf5 .btns button.on{background:#2c3e50;color:#fff}
+.hf5 .row{display:flex;align-items:center;gap:8px;margin:7px 0}
+.hf5 .row span{width:70px}
+.hf5 .bar{flex:1;height:24px;background:#eee;border-radius:6px;direction:ltr}
+.hf5 .bar div{height:100%;border-radius:6px;color:#fff;font-size:13px;text-align:right;padding-right:6px;line-height:24px;transition:width .4s}
+.hf5 .d{line-height:1.9;margin-top:8px;font-size:14px}
+</style>
+<div class="hf5">
+<div class="btns" id="hf5b"></div>
+<div id="hf5r"></div>
+<div class="d" id="hf5d"></div>
+<small>منبع: ابزار مقایسه‌ی کشورهای هافستد (theculturefactor.com)، نمره‌ها از ۰ تا ۱۰۰.</small>
+</div>
+<script>
+(function(){var C=[['🇨🇳 چین','#c0392b'],['🇮🇷 ایران','#27ae60'],['🇩🇰 دانمارک','#2980b9']];
+var M=[['فاصله‌ی قدرت','Power Distance',[80,58,18],'چقدر افراد کم‌قدرت <b>نابرابری قدرت را می‌پذیرند و انتظارش را دارند</b>. استاد: چین بالاست (اتاق رئیس ده برابر کارمند، رابطه‌ی زیردست و بالادست دقیق تعریف شده). ایران ۵۸ است و به گفته‌ی استاد با ۲۵۰۰ سال پادشاهی، رو به پایین آمده.'],
+['فردگرایی','Individualism',[43,23,89],'آدم‌ها خودشان و خانواده‌ی نزدیکشان را در اولویت می‌گذارند یا گروه را. (نمره‌های جدید ابزار؛ در جدول‌های قدیمی هافستد ایران ۴۱ و چین ۲۰ بود.)'],
+['انگیزه‌ی موفقیت','Motivation towards Achievement',[66,43,16],'جامعه به رقابت و موفقیت اهمیت می‌دهد یا به کیفیت زندگی و همکاری (نام قدیم: Masculinity).'],
+['اجتناب از عدم اطمینان','Uncertainty Avoidance',[30,59,23],'چقدر از موقعیت‌های مبهم و ناشناخته ناراحت می‌شوند و قاعده می‌خواهند. استاد: ریسک‌پذیری چینی‌ها بالاتر است؛ ایرانی‌ها محافظه‌کارترند.'],
+['جهت‌گیری بلندمدت','Long Term Orientation',[77,30,59],'عمل‌گرایی و نگاه به آینده در برابر احترام به سنت‌ها.'],
+['خوش‌گذرانی','Indulgence',[24,40,70],'چقدر میل‌ها و خوش‌گذرانی آزادانه برآورده می‌شود (در برابر خویشتن‌داری).']];
+var b=document.getElementById('hf5b');M.forEach(function(m,i){var x=document.createElement('button');x.textContent=m[0];x.onclick=function(){sh(i)};b.appendChild(x);});
+function fa(n){return Number(n).toLocaleString('fa-IR')}
+function sh(i){b.querySelectorAll('button').forEach(function(x,j){x.className=j==i?'on':''});var m=M[i];
+document.getElementById('hf5r').innerHTML=C.map(function(c,j){return '<div class="row"><span>'+c[0]+'</span><div class="bar"><div style="width:'+m[2][j]+'%;background:'+c[1]+'">'+fa(m[2][j])+'</div></div></div>'}).join('');
+document.getElementById('hf5d').innerHTML='<b>'+m[0]+' ('+m[1]+'):</b> '+m[3];}
+sh(0);})();
+</script>

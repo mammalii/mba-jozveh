@@ -4,9 +4,16 @@ Run:  python3 tools/build.py && mkdocs build
 import os, re, shutil, sys, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-from concepts_dm import C as CONCEPTS, SESS
+import importlib
 
-COURSE = 'decision'
+COURSE = sys.argv[1] if len(sys.argv) > 1 else 'decision'
+CFG = {
+  'decision': dict(mod='concepts_dm', book='کتاب پترسون', book_note='صفحه‌ی **کتاب پترسون** (چاپ دوم)',
+    review_note='استاد گفته امتحان **سخت** است و **مسئله‌ی جدید** می‌دهد: روش حل را تمرین کن، نه جواب‌ها را. تمرین‌های آخر هر فصل کتاب پترسون (با جواب در انتهای کتاب) بهترین منبع تمرین است.'),
+  'theory': dict(mod='concepts_theory', book='منبع', book_note='اسلاید یا منبع مرتبط',
+    review_note='امتحان **تشریحی و مفهومی** است و از «چیزهایی که استاد سر کلاس می‌گوید» می‌آید: مفهوم‌ها را با مثال‌های خود استاد توضیح بده.'),
+}[COURSE]
+_m = importlib.import_module(CFG['mod']); CONCEPTS, SESS = _m.C, _m.SESS
 SRC = os.path.join(ROOT, 'src', COURSE)
 DOCS = os.path.join(ROOT, 'docs')
 OUT = os.path.join(DOCS, COURSE)
@@ -76,8 +83,10 @@ def concept_links(line, sess, used):
     return map_plain(line, fn)
 
 # ---------- pass 2: write session pages ----------
-if os.path.exists(DOCS): shutil.rmtree(DOCS)
-shutil.copytree(os.path.join(ROOT, 'docs_static'), DOCS)
+if '--clean' in sys.argv or not os.path.exists(DOCS):
+    if os.path.exists(DOCS): shutil.rmtree(DOCS)
+    shutil.copytree(os.path.join(ROOT, 'docs_static'), DOCS)
+if os.path.exists(OUT): shutil.rmtree(OUT)
 os.makedirs(OUT)
 shutil.copytree(os.path.join(SRC, 'img'), os.path.join(OUT, 'img'))
 
@@ -123,7 +132,7 @@ for s in SESS:
 
 # ---------- concepts page ----------
 cp = ['# واژه‌نامه‌ی مفاهیم', '',
-      'هر مفهوم: تعریف کوتاه، **جایی که استاد اولین بار درسش داد** (با لینک و ▶ پخش ویدیو از همان دقیقه)، صفحه‌ی **کتاب پترسون** (چاپ دوم)، و جلسه‌های دیگری که دوباره به آن اشاره شده.', '',
+      'هر مفهوم: تعریف کوتاه، **جایی که استاد اولین بار درسش داد** (با لینک و ▶ پخش ویدیو از همان دقیقه)، ' + CFG['book_note'] + '، و جلسه‌های دیگری که دوباره به آن اشاره شده.', '',
       '> در متن جزوه‌ها هم هر جا اسم این مفهوم‌ها آمده (با خط‌چین بنفش)، روی آن بزنی به همان بخش تدریس می‌روی؛ اگر موس را نگه داری، تعریف کوتاهش را می‌بینی.', '']
 for sess in SESS:
     cs = [c for c in CONCEPTS if c[4] == sess]
@@ -135,14 +144,14 @@ for sess in SESS:
         cp.append(f'### {title} <span class="en">{eng}</span>'); cp.append('')
         cp.append(d); cp.append('')
         vid = (' · ' + f'<a class="ts" data-c="{COURSE}" data-s="{s}" data-t="{tsec}">{fa(re.sub(r"^0", "", "%d:%02d" % divmod(tsec, 60)))}</a>') if tsec is not None else ''
-        meta = f'📍 درس داده شده در: [جلسه‌ی {fa(s)} › {htxt}](s{s:02d}.md#{hid}){vid}  \n📖 کتاب پترسون: ص {page}'
+        meta = f'📍 درس داده شده در: [جلسه‌ی {fa(s)} › {htxt}](s{s:02d}.md#{hid}){vid}  ' + (f'  \n📖 {CFG["book"]}: {page}' if page != '—' else '')
         if others: meta += '  \n🔁 دوباره در: ' + '، '.join(f'[جلسه‌ی {fa(o)}](s{o:02d}.md)' for o in others)
         cp.append(f'<div class="meta" markdown="1">{meta}</div>'); cp.append('</div>'); cp.append('')
 open(os.path.join(OUT, 'concepts.md'), 'w', encoding='utf-8').write('\n'.join(cp))
 
 # ---------- exam review page ----------
 rv = ['# مرور برای امتحان', '',
-      'همه‌ی چک‌لیست‌های «✅ برای امتحان» جلسه‌ها، یک‌جا. استاد گفته امتحان **سخت** است و **مسئله‌ی جدید** می‌دهد: روش حل را تمرین کن، نه جواب‌ها را. تمرین‌های آخر هر فصل کتاب پترسون (با جواب در انتهای کتاب) بهترین منبع تمرین است.', '']
+      'همه‌ی چک‌لیست‌های «✅ برای امتحان» جلسه‌ها، یک‌جا. ' + CFG['review_note'] + '', '']
 for s, block in review:
     rv.append(f'## جلسه‌ی {fa(s)}: {SESS[s]}'); rv.append(''); rv.append(f'[برو به جزوه‌ی جلسه‌ی {fa(s)}](s{s:02d}.md)'); rv.append(''); rv.append(block); rv.append('')
 open(os.path.join(OUT, 'review.md'), 'w', encoding='utf-8').write('\n'.join(rv))
@@ -155,6 +164,6 @@ rows = []
 for s_, t_ in SESS.items():
     cs = '، '.join(f'[{c[1]}](concepts.md#{c[0]})' for c in CONCEPTS if c[4] == s_)
     rows.append(f'| [جلسه‌ی {fa(s_)}](s{s_:02d}.md) | {t_} | {cs} |')
-idx = open(os.path.join(ROOT, 'tools', 'course_index_decision.md'), encoding='utf-8').read()
+idx = open(os.path.join(ROOT, 'tools', f'course_index_{COURSE}.md'), encoding='utf-8').read()
 open(os.path.join(OUT, 'index.md'), 'w', encoding='utf-8').write(idx + '\n'.join(rows) + '\n')
 print('built', len(SESS), 'sessions,', len(CONCEPTS), 'concepts')

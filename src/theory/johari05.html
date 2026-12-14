@@ -1,0 +1,39 @@
+<style>
+.jw{direction:rtl;margin:16px 0}
+.jw .g{display:grid;grid-template-columns:120px 1fr 1fr;gap:6px}
+.jw .h{background:#eef3fb;border-radius:6px;padding:8px;text-align:center;font-weight:bold;font-size:14px;display:flex;align-items:center;justify-content:center}
+.jw .c{border-radius:10px;padding:12px;cursor:pointer;color:#fff;min-height:80px;outline:none;transition:transform .15s}
+.jw .c:hover,.jw .c:focus,.jw .c.on{transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.jw .c b{font-size:16px;display:block}
+.jw .c small{color:#fff;opacity:.9}
+.jw .info{margin-top:10px;border:2px solid #2c3e50;border-radius:10px;padding:12px 14px;background:#fff;line-height:1.9;min-height:60px}
+</style>
+<div class="jw">
+<div class="g">
+  <div></div>
+  <div class="h">من <u>می‌دانم</u></div>
+  <div class="h">من <u>نمی‌دانم</u></div>
+  <div class="h">دیگران <u>می‌دانند</u></div>
+  <div class="c" tabindex="0" data-k="open" style="background:#27ae60"><b>۱. ناحیه‌ی آشکار</b><small>Open / Arena</small></div>
+  <div class="c" tabindex="0" data-k="blind" style="background:#e67e22"><b>۲. نقطه‌ی کور</b><small>Blind Spot</small></div>
+  <div class="h">دیگران <u>نمی‌دانند</u></div>
+  <div class="c" tabindex="0" data-k="hidden" style="background:#2980b9"><b>۳. ناحیه‌ی پنهان</b><small>Hidden / Façade</small></div>
+  <div class="c" tabindex="0" data-k="unk" style="background:#7f8c8d"><b>۴. ناحیه‌ی ناشناخته</b><small>Unknown</small></div>
+</div>
+<div class="info" id="jw_info">👆 روی هر خانه کلیک کن (یا نشانگر را رویش ببر) تا مثال و توصیه‌ی استاد را ببینی.</div>
+</div>
+<script>
+(function(){
+ var t={
+  open:'<b>ناحیه‌ی آشکار:</b> هم من می‌دانم، هم دیگران. مثال استاد: «می‌دانم در کارم آدم <b>خیلی جدی</b>‌ای هستم؛ دانشجوها هم می‌دانند.» (۴۴:۲۰)<br>⬅ هر چه این ناحیه بزرگ‌تر باشد، ارتباط راحت‌تر و قابل‌اعتمادتر است.',
+  blind:'<b>نقطه‌ی کور:</b> دیگران می‌دانند، من نه. مثال استاد: «اطرافیان می‌گویند بنیادی <b>لجباز</b> است؛ خودم قبول ندارم.» (۴۲:۳۹)<br><b>توصیه:</b> اگر صفت <b>مثبت</b> است (مثلاً «بنیادی آدم مهربانی است») می‌تواند <b>برگ برنده</b>‌ات باشد. اگر <b>منفی</b> است و خودت نمی‌دانی، <b>خطرناک</b> است؛ باید از دیگران بازخورد بگیری. (۵۴:۰۰)',
+  hidden:'<b>ناحیه‌ی پنهان:</b> من می‌دانم، دیگران نه. مثال استاد: «در درونم می‌دانم آدم <b>خسیسی</b> هستم، ولی هنوز فرصتی نشده که دیگران بفهمند.» (۴۳:۱۳)<br><b>توصیه:</b> اگر <b>حُسن</b> است (مثلاً «خوش‌مشربم ولی چون درون‌گرام کسی نمی‌داند») آن را <b>بولد کن</b> تا یخ ارتباطاتت بشکند (۴۷:۱۰). اگر <b>رذیله</b> است، <b>قبل از اینکه کسی بفهمد</b> اصلاحش کن (۴۹:۳۸).',
+  unk:'<b>ناحیه‌ی ناشناخته:</b> نه من می‌دانم، نه دیگران. استاد روی این خانه توضیح زیادی نداد. <small>(افزوده‌ی من: استعدادها و ویژگی‌هایی که هنوز در هیچ موقعیتی بروز نکرده‌اند و با تجربه‌های تازه کشف می‌شوند.)</small>'
+ };
+ var cells=document.querySelectorAll('.jw .c'),info=document.getElementById('jw_info');
+ Array.prototype.forEach.call(cells,function(c){
+  function show(){Array.prototype.forEach.call(cells,function(x){x.classList.remove('on');});c.classList.add('on');info.innerHTML=t[c.getAttribute('data-k')];}
+  c.addEventListener('click',show);c.addEventListener('mouseenter',show);c.addEventListener('focus',show);
+ });
+})();
+</script>
