@@ -13,6 +13,14 @@
     } },
     theory: { name: 'نظریه‌های سازمان و مدیریت', match: function (s, f) {
       return new RegExp('_' + (s - 1) + '\\.[a-z0-9]+$', 'i').test(f) || new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(f);
+    } },
+    marketing: { name: 'مدیریت بازاریابی', match: function (s, f) {
+      var g = f.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+      return new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(g) || (s === 1 && /_0\.[a-z0-9]+$/i.test(f));
+    } },
+    strategic: { name: 'مدیریت استراتژیک', match: function (s, f) {
+      var g = f.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+      return new RegExp('_' + (s - 1) + '\\.[a-z0-9]+$', 'i').test(f) || new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(g);
     } }
   };
   var files = {};          // course|session -> File (در همین بازدید)
