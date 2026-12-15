@@ -1,0 +1,32 @@
+<style>
+.gs{direction:rtl;border:2px solid #8e44ad;border-radius:12px;padding:14px 16px;background:#faf5fc;margin:16px 0}
+.gs h4{margin:0 0 10px;color:#6c3483}
+.gs .g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.gs .g button{font-family:inherit;border:2px solid #8e44ad;background:#fff;color:#6c3483;border-radius:10px;padding:10px 4px;cursor:pointer;font-size:14px;line-height:1.7}
+.gs .g button.on{background:#8e44ad;color:#fff}
+.gs .card{background:#fff;border:1px dashed #8e44ad;border-radius:10px;padding:10px 14px;line-height:2;font-size:14.5px}
+@media(max-width:640px){.gs .g{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="gs">
+<h4>🧭 چهار استراتژی اصلی (Grand Strategies): روی هر کدام بزن</h4>
+<div class="g">
+<button type="button" data-i="0" class="on">🚀 توسعه<br>(تهاجمی)</button>
+<button type="button" data-i="1">🛡️ ثبات<br>(محافظه‌کاری)</button>
+<button type="button" data-i="2">📉 کاهش<br>(تدافعی)</button>
+<button type="button" data-i="3">⚔️ ترکیبی<br>(رقابتی)</button>
+</div>
+<div class="card" id="gscard"></div>
+</div>
+<script>
+(function(){
+var d=[
+"<b>کی؟</b> وقتی شرکت قوی است و محیط فرصت دارد.<br><b>انواعش در کتاب (ص ۵۴ تا ۵۸):</b> ادغام عمودی <b>پیشرو</b> (به سمت مشتری) و <b>پسرو</b> (به سمت تأمین‌کننده)، توسعه‌ی <b>افقی</b> (ادغام با همکار یا رقیب)، <b>تنوع</b> (متحدالمرکز، ناهمگون، <b>تارعنکبوتی</b>)، توسعه‌ی محصول، <b>نوآوری</b> (محصول جدید برای بازار جدید)، توسعه‌ی بازار، نفوذ در بازار، توسعه‌ی وظیفه.<br>🗣️ <b>مثال استاد (۹۸:۵۸):</b> «تا حالا فقط مونتاژ می‌کردی؛ از این به بعد <b>قطعاتش</b> را هم بسازی» = توسعه‌ی وظیفه (ادغام پسرو).",
+"<b>کی؟</b> وقتی وضع موجود مناسب است و تهدید خاصی دیده نمی‌شود، یا منابع لازم برای توسعه نیست.<br><b>کتاب (ص ۵۱):</b> سازمان «موقعیت خود را تثبیت» می‌کند و با کاهش هزینه و افزایش بهره‌وری به هدف می‌رسد. ولی «این شرایط نمی‌تواند مدت زیادی دوام یابد» چون محیط و رقبا عوض می‌شوند.",
+"<b>کی؟</b> وقتی شرکت ضعیف است و محیط تهدید دارد.<br><b>انواعش در کتاب (ص ۵۲ تا ۵۴):</b> <b>کاهش</b> هزینه و تولید، <b>حذف محدود</b> (حذف یک یا چند خط تولید یا شیفت کاری)، <b>حذف کامل</b> (اعلام ورشکستگی و تصفیه)، <b>بازنگری</b>، عقب‌گرد.<br>🗣️ <b>مثال استاد (۹۸:۵۸):</b> «عقب‌نشینی از محصول: خط تولید را تعطیل می‌کنید.»",
+"<b>کی؟</b> وقتی شرکت بزرگ است و کسب‌وکارهای مختلف در موقعیت‌های مختلف دارد.<br><b>کتاب (ص ۵۸):</b> ترکیبی از چند استراتژی بالا در یک زمان، مثلاً توسعه در یک کسب‌وکار و کاهش در دیگری.<br>🗣️ <b>استاد (۹۶:۳۶):</b> «بر حسب قدرت آن شرکت و اهمیت موضوع، این چهار استراتژی در قالب ماتریسی که دیدید انتخاب می‌شود.» ابزار انتخابش (SWOT، SPACE، BCG، GE و …) در فصل ۳ می‌آید."
+];
+var bs=document.querySelectorAll('.gs .g button'),c=document.getElementById('gscard');
+function show(i){bs.forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});c.innerHTML=d[i];}
+bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});show(0);
+})();
+</script>

@@ -1,0 +1,41 @@
+<style>
+.dc{direction:rtl;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;background:#fdf6f5;margin:16px 0}
+.dc h4{margin:0 0 8px;color:#922b21}
+.dc .tg{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.dc .tg button{font-family:inherit;border:2px solid #c0392b;background:#fff;color:#c0392b;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.dc .tg button.on{background:#c0392b;color:#fff}
+.dc .row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.dc .lab{width:210px;font-size:14px}
+.dc .track{flex:1;background:#eee;border-radius:6px;height:26px;position:relative;overflow:hidden}
+.dc .bar{height:100%;border-radius:6px;transition:width .6s;display:flex;align-items:center;justify-content:flex-start;padding-right:8px;color:#fff;font-weight:bold;font-size:13px;white-space:nowrap}
+.dc .row.gone{opacity:.35}
+.dc .note{margin-top:10px;background:#fff;border:1px dashed #c0392b;border-radius:8px;padding:8px 12px;line-height:1.9;font-size:14px}
+</style>
+<div class="dc">
+<h4>🧪 آزمایش گزینه‌ی طعمه: گزینه‌ی ۲ را بردار و ببین چه می‌شود</h4>
+<div class="tg"><button type="button" id="dc3" class="on">با سه گزینه (طعمه هست)</button><button type="button" id="dc2">با دو گزینه (طعمه حذف شد)</button></div>
+<div class="row"><span class="lab">۱. فقط الکترونیک · ۵۹ دلار</span><div class="track"><div class="bar" id="b1" style="background:#2980b9"></div></div></div>
+<div class="row" id="r2"><span class="lab">۲. فقط چاپی · ۱۲۵ دلار 🪤</span><div class="track"><div class="bar" id="b2" style="background:#7f8c8d"></div></div></div>
+<div class="row"><span class="lab">۳. چاپی + الکترونیک · ۱۲۵ دلار</span><div class="track"><div class="bar" id="b3" style="background:#c0392b"></div></div></div>
+<div class="note" id="dcn"></div>
+</div>
+<script>
+(function(){
+ var d={3:[16,0,84],2:[68,null,32]};
+ var msg={3:'هیچ‌کس گزینه‌ی ۲ را نخرید (۰٪)، ولی <b>۸۴٪ گزینه‌ی گران</b> را انتخاب کردند. فروش هر نفر به طور متوسط: حدود <b>۱۱۴ دلار</b>.',
+          2:'گزینه‌ی «بی‌مصرف» حذف شد و ناگهان <b>۶۸٪ گزینه‌ی ارزان</b> را انتخاب کردند. فروش هر نفر: حدود <b>۸۰ دلار</b>. یعنی یک گزینه که <b>هیچ‌کس نمی‌خرد</b>، درآمد را حدود ۴۳٪ بالا برده بود.'};
+ function fa(n){return n.toLocaleString('fa-IR');}
+ function set(k){
+  document.getElementById('dc3').classList.toggle('on',k==3);document.getElementById('dc2').classList.toggle('on',k==2);
+  [1,2,3].forEach(function(i){var v=d[k][i-1],b=document.getElementById('b'+i);
+   if(v===null){b.style.width='0';b.textContent='';document.getElementById('r2').classList.add('gone');}
+   else{if(i==2)document.getElementById('r2').classList.remove('gone');b.style.width=Math.max(v,0)+'%';b.textContent=v>0?fa(v)+'٪':'';}
+   if(i==2&&v===0){b.textContent='';}
+  });
+  document.getElementById('dcn').innerHTML=msg[k]+'<br><small>عددها از آزمایش دن اریلی روی ۱۰۰ دانشجوی MIT که استاد سر کلاس گفت.</small>';
+ }
+ document.getElementById('dc3').addEventListener('click',function(){set(3);});
+ document.getElementById('dc2').addEventListener('click',function(){set(2);});
+ set(3);
+})();
+</script>

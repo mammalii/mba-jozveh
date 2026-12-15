@@ -1,0 +1,45 @@
+<style>
+.exq{border:2px solid #8e44ad;border-radius:12px;padding:14px 16px;background:#faf5fc;margin:16px 0;direction:rtl}
+.exq h4{margin:0 0 10px;color:#6c3483}
+.exq .row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.exq label{min-width:230px;font-size:14px}
+.exq input[type=range]{flex:1;min-width:150px}
+.exq .val{min-width:40px;font-weight:bold;color:#6c3483;text-align:left}
+.exq .bar{height:16px;border-radius:8px;background:#eee;overflow:hidden;margin-top:6px}
+.exq .bar div{height:100%;background:linear-gradient(90deg,#c0392b,#f1c40f,#27ae60);transition:width .2s}
+.exq .res{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff;border:1px dashed #8e44ad;line-height:1.9}
+.exq .big{font-size:20px;font-weight:bold}
+.exq button{margin:4px 0 0 6px;background:#8e44ad;color:#fff;border:0;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit;font-size:13px}
+</style>
+<div class="exq">
+<h4>🎚️ تجربه‌ی مشتری = میانگین سه تجربه (مدل کربون و هکل)</h4>
+<div class="row"><label>👤 تجربه‌ی <b>انسانی</b> (رفتار و احترام کارکنان)</label><input type="range" id="e_h" min="0" max="10" value="7"><span class="val" id="ev_h"></span></div>
+<div class="row"><label>⚙️ تجربه‌ی <b>عملکردی</b> (محصول درست کار می‌کند؟)</label><input type="range" id="e_f" min="0" max="10" value="7"><span class="val" id="ev_f"></span></div>
+<div class="row"><label>🏢 تجربه‌ی <b>مکانیکی</b> (فضا، نور، تمیزی، بو)</label><input type="range" id="e_m" min="0" max="10" value="7"><span class="val" id="ev_m"></span></div>
+<div class="res">
+میانگین تجربه‌ی مشتری: <span class="big" id="e_avg"></span> از ۱۰ · <span id="e_msg"></span>
+<div class="bar"><div id="e_bar"></div></div>
+</div>
+<div>مثال‌های استاد:
+<button type="button" data-p="6,2,10">🏙️ برج شیشه‌ای، کارکرد ضعیف</button>
+<button type="button" data-p="2,8,8">📞 ماشین خوب، تلفن‌چی بی‌ادب</button>
+<button type="button" data-p="6,7,1">🕳️ مغازه‌ی دخمه و بودار</button>
+</div>
+</div>
+<script>
+(function(){
+ var k=['h','f','m'];
+ function fa(n,d){return n.toLocaleString('fa-IR',{maximumFractionDigits:d||0});}
+ function upd(){
+  var s=0;k.forEach(function(x){var v=+document.getElementById('e_'+x).value;s+=v;document.getElementById('ev_'+x).textContent=fa(v);});
+  var a=s/3;document.getElementById('e_avg').textContent=fa(a,1);
+  document.getElementById('e_bar').style.width=(a*10)+'%';
+  var lo=Math.min.apply(null,k.map(function(x){return +document.getElementById('e_'+x).value;}));
+  document.getElementById('e_msg').textContent= a>=7?'مشتری راضی برمی‌گردد.': (a>=5?'مرزی است؛ ضعیف‌ترین بخش را درست کن.':'مشتری احتمالاً دیگر برنمی‌گردد.');
+  if(lo<=3&&a>=5) document.getElementById('e_msg').textContent+=' (یک بخش خیلی ضعیف است و حتی با بقیه‌ی عالی‌ها جبران کامل نمی‌شود.)';
+ }
+ k.forEach(function(x){document.getElementById('e_'+x).addEventListener('input',upd);});
+ Array.prototype.forEach.call(document.querySelectorAll('.exq button'),function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-p').split(',');k.forEach(function(x,i){document.getElementById('e_'+x).value=p[i];});upd();});});
+ upd();
+})();
+</script>

@@ -1,0 +1,48 @@
+<style>
+.clv{border:2px solid #2980b9;border-radius:12px;padding:14px 16px;background:#f4f9fd;margin:16px 0;direction:rtl}
+.clv h4{margin:0 0 10px;color:#1f5f8b}
+.clv .row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.clv label{min-width:190px;font-size:14px}
+.clv input[type=range]{flex:1;min-width:160px}
+.clv .val{min-width:110px;font-weight:bold;color:#1f5f8b;text-align:left}
+.clv .res{margin-top:12px;padding:12px;border-radius:10px;background:#fff;border:1px dashed #2980b9;font-size:15px;line-height:2}
+.clv .big{font-size:22px;color:#c0392b;font-weight:bold}
+.clv button{margin-top:8px;background:#2980b9;color:#fff;border:0;border-radius:6px;padding:5px 12px;cursor:pointer;font-family:inherit}
+</style>
+<div class="clv">
+<h4>🧮 ماشین‌حساب «یک مشتری چقدر می‌ارزد؟» (با عددهای استاد)</h4>
+<div class="row"><label>هر بار خرید (میلیون تومان)</label><input type="range" id="c_a" min="0.1" max="5" step="0.1" value="1"><span class="val" id="v_a"></span></div>
+<div class="row"><label>چند بار در هفته می‌آید؟</label><input type="range" id="c_f" min="1" max="7" step="1" value="3"><span class="val" id="v_f"></span></div>
+<div class="row"><label>چند هفته در سال؟</label><input type="range" id="c_w" min="10" max="52" step="1" value="50"><span class="val" id="v_w"></span></div>
+<div class="row"><label>چند سال در این محله می‌ماند؟</label><input type="range" id="c_y" min="1" max="30" step="1" value="20"><span class="val" id="v_y"></span></div>
+<div class="res">
+فکر می‌کنی امشب فقط <b id="r_one"></b> از دست دادی.<br>
+ولی ارزش واقعی این مشتری در کل عمرش: <span class="big" id="r_tot"></span><br>
+<small>یعنی <b id="r_x"></b> برابرِ همان یک خرید. تازه اثر <b>دهان‌به‌دهان</b> (به بقیه‌ی محل می‌گوید) حساب نشده.</small>
+</div>
+<button type="button" id="c_reset">برگرداندن به عددهای استاد</button>
+</div>
+<script>
+(function(){
+ var ids=['a','f','w','y'],def={a:1,f:3,w:50,y:20};
+ function fa(n,d){return n.toLocaleString('fa-IR',{maximumFractionDigits:d||0});}
+ function money(m){ // m in million toman
+   if(m>=1000) return fa(m/1000,2)+' میلیارد تومان';
+   return fa(m,1)+' میلیون تومان';}
+ function upd(){
+  var a=+document.getElementById('c_a').value,f=+document.getElementById('c_f').value,
+      w=+document.getElementById('c_w').value,y=+document.getElementById('c_y').value;
+  document.getElementById('v_a').textContent=fa(a,1)+' میلیون';
+  document.getElementById('v_f').textContent=fa(f)+' بار';
+  document.getElementById('v_w').textContent=fa(w)+' هفته';
+  document.getElementById('v_y').textContent=fa(y)+' سال';
+  var tot=a*f*w*y;
+  document.getElementById('r_one').textContent=money(a);
+  document.getElementById('r_tot').textContent=money(tot);
+  document.getElementById('r_x').textContent=fa(f*w*y);
+ }
+ ids.forEach(function(k){document.getElementById('c_'+k).addEventListener('input',upd);});
+ document.getElementById('c_reset').addEventListener('click',function(){ids.forEach(function(k){document.getElementById('c_'+k).value=def[k];});upd();});
+ upd();
+})();
+</script>

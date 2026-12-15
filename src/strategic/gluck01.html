@@ -1,0 +1,35 @@
+<style>
+.gk{direction:rtl;border:2px solid #1f6f8b;border-radius:12px;padding:14px 16px;background:#f3f9fb;margin:16px 0}
+.gk h4{margin:0 0 10px;color:#174f63}
+.gk .steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.gk .steps button{flex:1;min-width:130px;font-family:inherit;border:2px solid #1f6f8b;background:#fff;color:#1f6f8b;border-radius:10px;padding:8px 6px;cursor:pointer;font-size:14px;line-height:1.6}
+.gk .steps button.on{background:#1f6f8b;color:#fff}
+.gk .card{background:#fff;border:1px dashed #1f6f8b;border-radius:10px;padding:10px 14px;line-height:2;font-size:14.5px}
+.gk .card b{color:#174f63}
+.gk .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#1f6f8b var(--w),#dde9ee var(--w));margin:6px 0 10px}
+</style>
+<div class="gk">
+<h4>🕰️ چهار مرحله‌ی تکامل برنامه‌ریزی (دیدگاه گلاک و همکاران، ۱۹۸۲): روی هر مرحله بزن</h4>
+<div class="steps">
+<button type="button" data-i="0" class="on">۱. بودجه‌ریزی</button>
+<button type="button" data-i="1">۲. برنامه‌ریزی بلندمدت</button>
+<button type="button" data-i="2">۳. برنامه‌ریزی استراتژیک</button>
+<button type="button" data-i="3">۴. مدیریت استراتژیک</button>
+</div>
+<div class="bar" id="gkbar" style="--w:25%"></div>
+<div class="card" id="gkcard"></div>
+</div>
+<script>
+(function(){
+var d=[
+["برنامه‌ریزی مالی پایه‌ای (بودجه‌ریزی)","یک سال","هر بنگاه برای سامان دادن کار سالانه‌اش «یک پیش‌بینی از بودجه‌ی خودش» داشت؛ مثل <b>بودجه‌ی سنواتی</b> کشور. (۲۱:۲۶)","اطلاعات تقریباً همه از <b>داخل</b> سازمان بود و تحلیل خیلی کم.","فهمیدند همه‌ی کارها در یک سال مالی تمام نمی‌شود."],
+["برنامه‌ریزی مبتنی بر پیش‌بینی (بلندمدت + بودجه‌ی سالانه)","۳ تا ۵ سال","«خط تولیدی می‌خواهد راه بیندازد. تا مطالعاتش انجام شود، سفارش داده شود و مستقر شود، می‌تواند بیش از یک سال طول بکشد.» (۲۲:۳۶)","روندهای فعلی را به پنج سال آینده <b>امتداد</b> می‌دادند. کتاب: فرایند «به‌شدت سیاسی» شد چون مدیران سر سهم بودجه رقابت می‌کردند.","برنامه‌ها اجرا نمی‌شد و مدام باید تعدیل می‌شد."],
+["برنامه‌ریزی با گرایش به محیط خارجی (برنامه‌ریزی استراتژیک)","۵ سال","«پی می‌برند که خارج از حوزه‌ی کنترلشان حوزه‌ای به اسم <b>محیط</b> وجود دارد» که روی رفتار بنگاه اثر می‌گذارد. (۲۳:۳۹)","<b>«هر جا کلمه‌ی استراتژی را دیدید یعنی برنامه‌ریزی با توجه به شرایط محیطی صورت گرفته.»</b> (۲۴:۱۴) یعنی علاوه بر قوت و ضعف، به <b>فرصت و تهدید</b> هم نگاه می‌کنند. کتاب: ستاد متمرکز برنامه‌ریزی، بالا به پایین.","بهترین برنامه هم «در اجرا ممکن است به خوبی اجرا نشود.»"],
+["مدیریت استراتژیک","برنامه + اجرا + کنترل","«غیر از برنامه‌ریزی باید فانکشن‌های دیگر مدیریت را هم به خوبی انجام بدهیم.» (۲۵:۲۲)","مدیریت استراتژیک = برنامه‌ریزی + <b>سازماندهی و تقسیم کار</b> + <b>تأمین و تخصیص منابع</b> + <b>هدایت، رهبری و انگیزش</b> + <b>نظارت و کنترل</b>. (۲۵:۴۷) کتاب: همه‌ی سطوح سازمان مشارکت می‌کنند.","این آخرین مرحله در دیدگاه گلاک است."]
+];
+var bs=document.querySelectorAll('.gk .steps button'),c=document.getElementById('gkcard'),bar=document.getElementById('gkbar');
+function show(i){bs.forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)});bar.style.setProperty('--w',((i+1)*25)+'%');var x=d[i];
+c.innerHTML='<b>'+x[0]+'</b><br>⏳ <b>افق زمانی:</b> '+x[1]+'<br>🗣️ <b>استاد:</b> '+x[2]+'<br>📌 <b>ویژگی:</b> '+x[3]+'<br>➡️ <b>چرا مرحله‌ی بعد آمد؟</b> '+x[4];}
+bs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});show(0);
+})();
+</script>

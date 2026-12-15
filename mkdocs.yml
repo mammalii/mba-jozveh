@@ -54,6 +54,30 @@ nav:
       - واژه‌نامه‌ی مفاهیم: theory/concepts.md
       - مرور برای امتحان: theory/review.md
       - اطلاعات درس: theory/info.md
+  - مدیریت بازاریابی:
+      - marketing/index.md
+      - "جلسه ۱: مارکتینگ چیست، جوهری، برند شخصی": marketing/s01.md
+      - "جلسه ۲: اریلی، لنگر، طعمه، مگاترندها": marketing/s02.md
+      - "جلسه ۳: مغز سه‌بخشی، Hype Cycle، تصویر بزرگ": marketing/s03.md
+      - "جلسه ۴: برندینگ، نزدیک‌بینی، انواع نیاز": marketing/s04.md
+      - "جلسه ۵: مدیریت دانش، فروش در برابر بازاریابی": marketing/s05.md
+      - "جلسه ۶: IMC، همه‌کاناله، CRM تا CEM": marketing/s06.md
+      - "جلسه ۷: سفر مشتری، سه تجربه، شکایت": marketing/s07.md
+      - "جلسه ۸: MLM، پنج گرایش، CSR، انسوف": marketing/s08.md
+      - واژه‌نامه‌ی مفاهیم: marketing/concepts.md
+      - مرور برای امتحان: marketing/review.md
+      - اطلاعات درس: marketing/info.md
+  - مدیریت استراتژیک:
+      - strategic/index.md
+      - "جلسه ۱: سیر تکامل برنامه‌ریزی، گرایش‌ها": strategic/s01.md
+      - "جلسه ۲: انواع برنامه‌ریزی، 5P، سطوح استراتژی": strategic/s02.md
+      - "جلسه ۳: سه فاز، ارکان جهت‌ساز، محیط": strategic/s03.md
+      - "جلسه ۴: مدل‌های فرایندی، پروژه": strategic/s04.md
+      - "جلسه ۵: مدل استاد، برایسون، کاپلان و نورتون": strategic/s05.md
+      - "جلسه ۶: منابع داده‌ی پروژه (کمک‌مدرس)": strategic/s06.md
+      - واژه‌نامه‌ی مفاهیم: strategic/concepts.md
+      - مرور برای امتحان: strategic/review.md
+      - اطلاعات درس: strategic/info.md
 plugins:
   - search:
       separator: '[\s\-،.؛:()«»]+'

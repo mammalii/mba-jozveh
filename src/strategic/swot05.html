@@ -1,0 +1,32 @@
+<style>
+.sw5{direction:rtl;border:2px solid #b9770e;border-radius:12px;padding:14px 16px;background:#fef9f0;margin:16px 0}
+.sw5 h4{margin:0 0 6px;color:#9c640c}
+.sw5 .r{display:grid;grid-template-columns:150px 1fr 48px;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.sw5 input{width:100%}
+.sw5 .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid #ccc}
+.sw5 .bar div{color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.sw5 .out{background:#fff;border:1px dashed #b9770e;border-radius:10px;padding:8px 12px;line-height:2;font-size:14.5px}
+</style>
+<div class="sw5">
+<h4>🎯 از تعداد گزینه‌های SWOT تا جهت کلی استراتژی</h4>
+<div style="font-size:13.5px;color:#555">تعداد گزینه‌هایی که در هر خانه‌ی ماتریس SWOT تولید کرده‌ای را با اسلایدرها تنظیم کن (مثال استاد، ۳۵:۴۵).</div>
+<div class="r"><span>🟢 SO (قوت + فرصت)</span><input type="range" min="0" max="20" value="14" id="s5so"><b id="v5so"></b></div>
+<div class="r"><span>🔵 WO (ضعف + فرصت)</span><input type="range" min="0" max="20" value="4" id="s5wo"><b id="v5wo"></b></div>
+<div class="r"><span>🟠 ST (قوت + تهدید)</span><input type="range" min="0" max="20" value="1" id="s5st"><b id="v5st"></b></div>
+<div class="r"><span>🔴 WT (ضعف + تهدید)</span><input type="range" min="0" max="20" value="1" id="s5wt"><b id="v5wt"></b></div>
+<div class="bar" id="b5"></div>
+<div class="out" id="o5"></div>
+</div>
+<script>
+(function(){
+var k=['so','wo','st','wt'],col={so:'#27ae60',wo:'#2e86c1',st:'#e67e22',wt:'#c0392b'},
+nm={so:'توسعه و رشد (تهاجمی)',wo:'ثبات / محافظه‌کارانه (رفع ضعف برای استفاده از فرصت)',st:'رقابتی (استفاده از قوت برای دفع تهدید)',wt:'کاهش و عقب‌نشینی (تدافعی)'};
+function u(){var v={},t=0;k.forEach(function(x){v[x]=+document.getElementById('s5'+x).value;t+=v[x]});
+var b=document.getElementById('b5');b.innerHTML='';var mx='so';
+k.forEach(function(x){var p=t?Math.round(v[x]*100/t):0;document.getElementById('v5'+x).textContent=p+'%';if(v[x]>v[mx])mx=x;
+var d=document.createElement('div');d.style.width=p+'%';d.style.background=col[x];d.textContent=p>7?x.toUpperCase()+' '+p+'%':'';b.appendChild(d)});
+var p=t?Math.round(v[mx]*100/t):0;
+document.getElementById('o5').innerHTML=t?('<b>جهت غالب:</b> '+nm[mx]+' ('+p+'% گزینه‌ها)<br>'+(p<50?'⚖️ هیچ خانه‌ای بیش از نصف نیست؛ «برایند» تصمیم‌ها یک <b>استراتژی ترکیبی</b> است، که به گفته‌ی استاد برای اغلب بنگاه‌ها مناسب است (۳۳:۱۸).':'🗣️ استاد: «اگر ۷۰ درصد گزینه‌ها در منطقه‌ی SO باشد، <b>بیشترین گزینه‌های شما از جنس توسعه</b> است» و برایند تصمیم‌ها، جهت کلی را نشان می‌دهد. بعد این گزینه‌ها با <b>QSPM</b> غربال می‌شوند.')):'گزینه‌ای انتخاب نشده.'}
+k.forEach(function(x){document.getElementById('s5'+x).oninput=u});u();
+})();
+</script>
