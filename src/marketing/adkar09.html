@@ -1,0 +1,28 @@
+<style>
+.ad9{direction:rtl;border:2px solid #2f6fdf;border-radius:12px;padding:14px 16px;background:#f5f9ff;color:#1f2933;margin:16px 0;font-size:14.5px}
+.ad9 h4{margin:0 0 8px;color:#1d4fa8}
+.ad9 label{display:block;background:#fff;border:1px solid #c9d6ec;border-radius:10px;padding:7px 12px;margin:7px 0}
+.ad9 label.bar{border:2px solid #b3261e;background:#fdf1f0}
+.ad9 input{width:min(100%,360px);direction:ltr;display:block;margin:4px 0}
+.ad9 .o{background:#fff;border:1px dashed #2f6fdf;border-radius:10px;padding:8px 12px;line-height:2}
+</style>
+<div class="ad9">
+<h4>🔎 تغییر کجا گیر کرده؟ عیب‌یاب ADKAR</h4>
+<div>یک تغییر واقعی را در نظر بگیر (مثلاً «آوردن اتوماسیون اداری») و به حال <b>یک کارمند</b> از ۱ تا ۵ نمره بده:</div>
+<div id="ad9b"></div>
+<div class="o" id="ad9o"></div>
+</div>
+<script>
+(function(){function $(i){return document.getElementById(i)}
+function fa(x){return String(x).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})}
+var S=[['A','آگاهی','می‌داند چرا باید تغییر کنیم؟',4,'دلیل تغییر را روشن و رودررو بگو. آموزش دادن الان زود است؛ هنوز نمی‌داند چرا.'],
+['D','خواستن','خودش هم این تغییر را می‌خواهد؟',2,'نگرانی واقعی‌اش را بشنو (بیکار می‌شوم؟ اضافه‌کاری‌ام می‌رود؟) و نشان بده برای خودش چه دارد.'],
+['K','دانش','می‌داند چطور باید انجامش دهد؟',3,'آموزش بده: دوره، راهنما، نمونه.'],
+['A','توانایی','در عمل هم از پسش برمی‌آید؟',2,'تمرین، مربی و زمان بده؛ بلد بودن روی کاغذ کافی نیست.'],
+['R','تثبیت','تغییر ماندگار شده؟',1,'پاداش، قرارداد و فرایند را با وضع جدید هماهنگ کن تا با رفتن مدیر، همه‌چیز برنگردد.']];
+$('ad9b').innerHTML=S.map(function(s,i){return '<label id="ad9l'+i+'"><b>'+s[0]+' · '+s[1]+':</b> '+s[2]+' <b id="ad9v'+i+'"></b><input type="range" min="1" max="5" value="'+s[3]+'" id="ad9r'+i+'" aria-label="'+s[1]+'"></label>'}).join('');
+function up(){var k=-1;S.forEach(function(s,i){var v=+$('ad9r'+i).value;$('ad9v'+i).textContent=fa(v);if(k<0&&v<=3)k=i});
+S.forEach(function(s,i){$('ad9l'+i).className=i===k?'bar':''});
+$('ad9o').innerHTML=k<0?'✅ مانعی دیده نمی‌شود؛ حواست به ماندگار شدن تغییر باشد.':'⛔ اولین مانع: <b>'+S[k][1]+'</b><br>'+S[k][4]+'<br>تا این مرحله حل نشده، کار روی مرحله‌های بعدی کم‌اثر است.'}
+$('ad9b').oninput=up;up()})();
+</script>

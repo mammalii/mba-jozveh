@@ -1,0 +1,26 @@
+<style>
+.m8{direction:rtl;border:2px solid #7a3fd0;border-radius:12px;padding:14px 16px;background:#faf7ff;color:#1f2933;margin:16px 0;font-size:14.5px}
+.m8 h4{margin:0 0 8px;color:#5a2aa8}
+.m8 .b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.m8 button{border:1.5px solid #b79be6;background:#fff;color:#1f2933;border-radius:18px;padding:5px 12px;font:inherit;cursor:pointer}
+.m8 button[aria-pressed=true]{background:#7a3fd0;color:#fff}
+.m8 .o{background:#fff;border-radius:10px;border:1px solid #ddd0f3;padding:8px 14px;line-height:2}
+</style>
+<div class="m8">
+<h4>🔍 یک مشکل، هشت عینک: «فروش سه ماه است پایین آمده»</h4>
+<div>روی هر استعاره بزن و ببین مدیر همان مشکل را چطور می‌بیند. (➕ افزوده‌ی من، بر پایه‌ی فصل‌های کتاب مورگان)</div>
+<div class="b" id="m8b" style="margin-top:8px"></div><div class="o" id="m8o" aria-live="polite"></div></div>
+<script>
+(function(){var D=[
+['⚙️ ماشین','قطعه‌ی قابل تعویض','کدام قطعه خراب است؟ رویه‌ی فروش را استاندارد و آدم ضعیف را عوض کن.','نظم، سرعت و دقت','آدم‌ها و تغییر محیط را نمی‌بیند'],
+['🌱 موجود زنده','اندامی با نیازهای خودش','محیط چه تغییری کرده؟ خودمان را با بازار جدید سازگار کنیم.','توجه به محیط و اقتضا','سازمان را زیادی هماهنگ فرض می‌کند'],
+['🧠 مغز','نورون؛ یادگیرنده و چندکاره','از این افت چه یاد گرفتیم؟ اطلاعات را پخش کن تا هر تیم بتواند تصمیم بگیرد.','یادگیری و خودسازمانی','با کنترل متمرکز نمی‌سازد'],
+['🎎 فرهنگ','هم‌سازنده‌ی معنا','بین ما «مشتری» چه معنایی دارد؟ شاید باور مشترکمان عوض شده.','دیدن نمادها و باورها','ممکن است فرهنگ را ابزار دست‌کاری کند'],
+['🏛️ نظام سیاسی','بازیگر با منافع خودش','چه کسی از این وضع سود می‌برد؟ فروش و تولید سر چه چیزی دعوا دارند؟','دیدن قدرت و تعارض','همه‌چیز را توطئه می‌بیند'],
+['🕯️ زندان روح','اسیر الگوهای ذهنی','کدام باور قدیمی نمی‌گذارد راه دیگر را ببینیم؟ (غار افلاطون)','شکستن قالب ذهنی','ساختار و منافع بیرونی را کم می‌بیند'],
+['🌊 تغییر مداوم','جزئی از یک جریان','این افت جزئی از کدام چرخه‌ی بزرگ‌تر است؟','دیدن الگوهای پویا','پیش‌بینی و کنترل سخت می‌شود'],
+['⛓️ ابزار سلطه','کسی که شاید استثمار می‌شود','هزینه‌ی این فشار فروش را چه کسی می‌دهد؟','اخلاق و نقد قدرت','ممکن است همکاری واقعی را نبیند']];
+var b=document.getElementById('m8b'),o=document.getElementById('m8o');
+function s(i){[].forEach.call(b.children,function(e,j){e.setAttribute('aria-pressed',i===j)});var d=D[i];o.innerHTML='<b>کارمند یعنی:</b> '+d[1]+'<br><b>مدیر می‌گوید:</b> «'+d[2]+'»<br><b>چه چیزی را خوب می‌بیند؟</b> '+d[3]+'<br><b>نقطه‌ی کور:</b> '+d[4]+(i<3?'<br><b>⭐ استاد این را در کلاس توضیح داد.</b>':'')}
+D.forEach(function(d,i){var e=document.createElement('button');e.type='button';e.textContent=d[0];e.onclick=function(){s(i)};b.appendChild(e)});s(0)})();
+</script>

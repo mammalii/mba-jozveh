@@ -12,7 +12,9 @@
       return new RegExp('dm\\s*' + s + '(?![\\d-])').test(f);
     } },
     theory: { name: 'نظریه‌های سازمان و مدیریت', match: function (s, f) {
-      return new RegExp('_' + (s - 1) + '\\.[a-z0-9]+$', 'i').test(f) || new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(f);
+      // جلسه‌ی ۷ در سامانه نیست؛ از جلسه‌ی ۸ به بعد شماره‌ی فایل با شماره‌ی جلسه یکی است
+      var n = s >= 8 ? s : s - 1;
+      return new RegExp('_' + n + '\\.[a-z0-9]+$', 'i').test(f) || new RegExp('جلسه\\s*0?' + s + '(?!\\d)').test(f);
     } },
     marketing: { name: 'مدیریت بازاریابی', match: function (s, f) {
       var g = f.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
